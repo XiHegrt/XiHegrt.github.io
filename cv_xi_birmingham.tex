@@ -1,0 +1,219 @@
+\documentclass[11pt,a4paper]{article}
+
+% Tailored academic CV for the University of Birmingham Assistant Professor
+% (Research and Education) in Computer Science application.
+\usepackage[a4paper,top=1.35cm,bottom=1.50cm,left=1.60cm,right=1.60cm,footskip=0.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{changepage}
+\usepackage{needspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+\definecolor{accentColor}{HTML}{28566A}
+\definecolor{ruleColor}{HTML}{B9C7CC}
+\definecolor{mutedColor}{HTML}{5F6B70}
+
+\usepackage[
+    pdftitle={Xi He -- Academic CV},
+    pdfauthor={Xi He},
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=accentColor
+]{hyperref}
+\usepackage{bookmark}
+
+\urlstyle{same}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.16em}
+\raggedbottom
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\footnotesize\color{mutedColor}Xi He -- Page \thepage{} of \pageref*{LastPage}}
+
+\titleformat{\section}
+  {\needspace{3\baselineskip}\large\bfseries\color{accentColor}}
+  {}{0pt}{}
+\titlespacing*{\section}{0pt}{0.90em}{0.36em}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{0.06cm}{0.06cm}
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{compactitems}{
+    \begin{itemize}[
+        label=\textcolor{accentColor}{\small\textbullet},
+        topsep=0.10em,
+        parsep=0.08em,
+        partopsep=0pt,
+        itemsep=0.08em,
+        leftmargin=1.30em
+    ]
+}{
+    \end{itemize}
+}
+
+\newcommand{\datedheading}[3]{%
+    \needspace{3\baselineskip}%
+    \begin{onecolentry}
+        \textbf{#1}\hfill{\small\color{mutedColor}#2}\par
+        #3
+    \end{onecolentry}
+}
+
+\newcommand{\selectedpublication}[5]{%
+    \needspace{6\baselineskip}%
+    \begin{onecolentry}
+        \textbf{#1}\par
+        #2\hfill{\small\color{mutedColor}#3}\par
+        {\small #4}\par
+        {\footnotesize #5}
+    \end{onecolentry}
+    \vspace{0.38em}
+}
+
+\newcommand{\additionalpublication}[4]{%
+    \needspace{4\baselineskip}%
+    \begin{onecolentry}
+        \textbf{#1}\par
+        #2\hfill{\small\color{mutedColor}#3}\par
+        {\footnotesize #4}
+    \end{onecolentry}
+    \vspace{0.34em}
+}
+
+\begin{document}
+
+{\fontsize{27pt}{30pt}\selectfont\bfseries\color{accentColor}Xi He}\par
+\vspace{0.18em}
+{\small
+\href{mailto:xihe@pku.edu.cn}{xihe@pku.edu.cn}
+\quad\textcolor{ruleColor}{|}\quad
+\href{mailto:xihegrt@gmail.com}{xihegrt@gmail.com}
+\quad\textcolor{ruleColor}{|}\quad
+\href{tel:+8615729640314}{+86 157 2964 0314}\par
+\href{https://xihegrt.github.io/}{xihegrt.github.io}
+\quad\textcolor{ruleColor}{|}\quad
+\href{https://github.com/XiHegrt}{github.com/XiHegrt}
+}
+
+\vspace{0.38em}
+{\color{ruleColor}\hrule height 0.7pt}
+
+\section{Research Profile}
+
+\begin{onecolentry}
+My research develops exact and interpretable machine-learning methods for high-stakes decision-making. I combine combinatorial optimization, computational geometry, and constructive algorithm design to obtain formal optimality guarantees for linear models, decision trees, and neural networks. My future programme will develop scalable, dependable machine learning algorithms and causal-identification tools with transparent, explicit guarantees.
+\end{onecolentry}
+
+\section{Employment and Education}
+
+\datedheading{Postdoctoral Researcher, School of Computer Science, Peking University}{Oct. 2025--Present}{%
+Research on formal specification and verification of C programs. Supervisor: \href{https://zhenjiang888.github.io/}{Prof. Zhenjiang Hu}.}
+
+
+\datedheading{PhD in Computer Science, University of Birmingham}{Dec. 2021--Apr. 2025}{%
+Thesis: \textit{\href{https://etheses.bham.ac.uk/id/eprint/16124/}{Recursive Optimization: Exact and Efficient Combinatorial Optimization Algorithm Design Principles with Applications to Machine Learning}}. Supervisor: \href{https://www.maxlittle.net/home/index.php}{Prof. Max A. Little}.
+\begin{compactitems}
+    \item Developed exact algorithmic frameworks for intractable combinatorial optimization problems in machine learning, examples including 0-1 loss classification, neural-network empirical-risk minimization, and decision trees.
+\end{compactitems}}
+
+\datedheading{BEng in Mechanical Engineering, Zhejiang Normal University}{Sept. 2017--Jun. 2021}{}
+
+
+\section{Selected Publications}
+
+\selectedpublication
+{Deep-ICE: The first globally optimal algorithm for empirical risk minimization of two-layer maxout and ReLU networks}
+{\textbf{Xi He}, Yi Miao, Max A. Little}
+{ICLR 2026}
+{Presents the first provably correct algorithm for empirical-risk minimisation of two-layer ReLU and maxout networks under 0--1 loss. The method has polynomial worst-case complexity when the input dimension and number of hidden neurons are fixed, and is implemented in CUDA for small instances.}
+{\href{https://iclr.cc/virtual/2026/poster/10007333}{Paper} \textcolor{ruleColor}{|} \href{https://github.com/XiHegrt/DeepICE-algorithm-artifacts}{Code}}
+
+\selectedpublication
+{An efficient, provably optimal, practical algorithm for the 0--1 loss linear classification problem}
+{\textbf{Xi He}, Max A. Little}
+{ICLR 2026}
+{Presents a solver-independent exact algorithm based on geometric enumeration for 0--1 loss linear classification, with $O(N^{D+1})$ worst-case time complexity and trivially parallelizable.}
+{\href{https://iclr.cc/virtual/2026/poster/10010493}{Paper} \textcolor{ruleColor}{|} \href{https://github.com/XiHegrt/E01Loss}{Code}}
+
+\selectedpublication
+{Proper decision trees: An axiomatic framework for solving optimal decision tree problems with arbitrary splitting rules}
+{\textbf{Xi He}, Max A. Little}
+{Preprint; under review}
+{Introduces a novel framework that first define decision trees through axioms, and then proves that a decision tree satisfies the axiom has a unique $K$-permutation representation. This characterisation yields a \textit{generic exact dynamic-programming solver for arbitrary splitting rules and objectives}, including depth and leaf-size constraints.}
+{\href{https://arxiv.org/abs/2503.01455}{arXiv:2503.01455}}
+
+\selectedpublication
+{Optimal hypersurface decision trees}
+{\textbf{Xi He}}
+{Preprint; under review}
+{Introduces the first exact algorithm for constructing optimal decision trees with hypersurface splits. The framework unifies axis-parallel, hyperplane, and polynomial-hypersurface splits, and design a vectorizable, hardware-friendly algorithm to support efficient GPU parallelization.}
+{\href{https://arxiv.org/abs/2509.12057}{arXiv:2509.12057}}
+
+\section{Additional Publications and Preprints}
+
+\additionalpublication
+{Functional design of efficient and parallelizable combinatorial generators using convolution}
+{\textbf{Xi He}, Zhenjiang Hu, Max A. Little}
+{Preprint; under review}
+{\href{https://arxiv.org/abs/2507.03980}{arXiv:2507.03980}}
+
+\additionalpublication
+{Polymorphic dynamic programming by algebraic shortcut fusion}
+{Max A. Little, \textbf{Xi He}, Ugur Kayas}
+{Formal Aspects of Computing, 2024}
+{Vol. 36, no. 2, Article 11. \href{https://doi.org/10.1145/3664828}{doi:10.1145/3664828}}
+
+\additionalpublication
+{Foundational theory for optimal decision tree problems. I. Algorithmic and geometric foundations}
+{\textbf{Xi He}}
+{Preprint}
+{\href{https://arxiv.org/abs/2509.11226}{arXiv:2509.11226}}
+
+
+
+\section{Teaching and Supervision Experience}
+
+\datedheading{Co-supervisor, MSc Research Project, University of Birmingham}{2023--2024}{%
+Co-supervised an MSc student on theoretical and experimental aspects of the 0--1 loss linear-classification problem.}
+
+\datedheading{Teaching Assistant, School of Computer Science, University of Birmingham}{2022--2025}{%
+Led tutorials, practical sessions, office hours, and formative assessment across postgraduate and undergraduate modules. 
+\begin{compactitems}
+    \item \textbf{Artificial Intelligence and Machine Learning (PGT)} (2024--2025): tutorials and practical sessions for approximately 600 MSc students, focusing on combinatorial algorithms and discrete mathematics in machine learning.
+    \item \textbf{Mathematical Foundations of Artificial Intelligence and Machine Learning} (2024--2025): tutorials, office hours, coursework design, and weekly feedback for 300 second-year students; topics included probability, linear algebra, optimization, and foundational machine learningalgorithms.
+    \item \textbf{Functional Programming} and \textbf{Artificial Intelligence} (2023--2024): Haskell labs and weekly Q\&A.
+    \item \textbf{Data Structures and Algorithms} (2022--2023; 2023--2024): tutorials for a 500-student first-year module, covering algorithm design and analysis, sorting, searching, and data structures.
+\end{compactitems}}
+
+
+\section{Invited Talks}
+
+\begin{onecolentry}
+\textbf{An efficient, provably optimal, practical algorithm for the 0--1 loss linear classification problem}\par
+{\small\color{mutedColor}13 June 2023}\par
+Invited presentation, \href{https://events.manchester.ac.uk/event/event:k14l-leplq84p-od61dv/idsai-advances-in-data-science-and-ai-conference-2023}{Advances in Data Science and AI Conference 2023}, University of Manchester, UK.
+\end{onecolentry}
+
+\section{Academic Service}
+
+\begin{onecolentry}
+Reviewer (Main Reviewer : Top Reviewer), Conference on Neural Information Processing Systems (NeurIPS).
+
+Reviewer, International Conference on Learning Representations (ICLR).
+
+\end{onecolentry}
+
+\end{document}

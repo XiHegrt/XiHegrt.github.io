@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Xi He — academic homepage and publications.">
+  <title>Xi He · About</title>
+  <style>
+    /* 可调整的主题：内容宽度与文字颜色。无需安装依赖。 */
+    :root {
+      --ink: #2c2d29;
+      --muted: #72736d;
+      --paper: #fff;
+      --rule: #e8e8e3;
+      --content-width: 1500px;
+      --portrait-size: 420px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 32px; }
+    body {
+      margin: 0;
+      padding: 12px;
+      background: #f4f4f1;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", "Songti SC", SimSun, serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; }
+    a { color: inherit; text-underline-offset: 5px; }
+    button { font: inherit; }
+    button { cursor: pointer; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 6px;
+    }
+    .page {
+      max-width: 1920px;
+      min-height: calc(100vh - 24px);
+      margin: auto;
+      overflow: hidden;
+      background: var(--paper);
+      border-radius: 13px;
+      box-shadow: 0 2px 18px #2428200b;
+    }
+    .cover { position: relative; height: clamp(408px, 43.2vw, 500px); background: #777; }
+    .photo-viewport {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #ffffff80 #222;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    .photo-viewport.is-dragging { cursor: grabbing; }
+    .photo-viewport:focus-visible { outline: 2px solid white; outline-offset: -5px; }
+    /* 完整照片只按宽度等比缩放，不设固定图片高度，不裁剪图片内容。 */
+    .photo-viewport img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: grayscale(1);
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .page-body { position: relative; display: flow-root; padding-bottom: clamp(180px, 24vh, 360px); }
+    [hidden] { display: none !important; }
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      width: min(var(--content-width), calc(100% - 96px));
+      margin: 0 auto;
+      padding: 32px 0;
+    }
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: clamp(20px, 2.5vw, 44px);
+      color: #111;
+      font-family: Arial, sans-serif;
+      font-size: clamp(22px, 2.2vw, 34px);
+      line-height: 1.3;
+    }
+    .menu a { display: block; padding: 4px 0; text-decoration: none; white-space: nowrap; }
+    .menu a:hover, .menu a:focus-visible, .menu a[aria-current="page"] {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 8px;
+    }
+    main { width: min(var(--content-width), calc(100% - 96px)); margin: 0 auto; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(36px, 3.5vw, 52px); line-height: 1.2; letter-spacing: -1.2px; white-space: nowrap; }
+    .view { padding: 12px 0 76px; min-height: 240px; }
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--portrait-size);
+      column-gap: 64px;
+      align-items: center;
+      margin-top: 16px;
+    }
+    .intro h2 { margin-bottom: 18px; font-size: 28px; line-height: 1.4; letter-spacing: -.35px; }
+    .bio { font-size: 24px; line-height: 1.65; color: #50514a; }
+    .bio + .bio { margin-top: 1em; }
+    .bio a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .portrait { width: var(--portrait-size); height: var(--portrait-size); margin: 0; overflow: hidden; border-radius: 50%; }
+    /* 原始头像自带白边；放大到 124% 后，其圆形内容与容器边缘吻合。 */
+    .portrait img { display: block; width: 124%; height: 124%; max-width: none; margin: -12%; object-fit: cover; }
+    .socials { display: flex; align-items: center; margin-top: 31px; gap: 24px; }
+    .social {
+      display: inline-grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+      border: 1px dashed #898b81;
+      border-radius: 50%;
+      background: transparent;
+      text-decoration: none;
+      transition: background .18s, transform .18s;
+    }
+    .social:hover { background: #f0f0eb; transform: translateY(-3px); }
+    .social svg { width: 26px; height: 26px; }
+    .social-linkedin { font-family: Arial, sans-serif; font-size: 29px; font-weight: 700; letter-spacing: -1.5px; }
+    .research-title { font-size: 38px; line-height: 1.25; margin: 20px 0 32px; }
+    .publication-group { font-size: 27px; line-height: 1.4; margin: 38px 0 6px; }
+    .publications { list-style: none; padding: 0; margin: 0; }
+    .publication { padding: 27px 0; border-bottom: 1px solid var(--rule); }
+    .publication h4 { margin: 0 0 11px; font-size: 24px; line-height: 1.45; font-weight: 600; }
+    .publication .authors { font-size: 20px; line-height: 1.6; color: #50514a; }
+    .publication .venue { margin-top: 8px; font-size: 18px; line-height: 1.6; color: var(--muted); }
+    .publication-links { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 12px; font: 16px/1.6 Arial, sans-serif; }
+    .publication-links a { text-decoration-thickness: 1px; }
+    .publication-links a:hover { color: #5e746a; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (min-width: 1700px) { :root { --portrait-size: 450px; } .intro { gap: 70px; } .bio { font-size: 26px; } }
+    @media (max-width: 900px) {
+      .site-header { flex-wrap: wrap; gap: 24px; }
+      .menu { flex-wrap: wrap; }
+    }
+    @media (max-width: 1050px) { :root { --portrait-size: 345px; } .intro { gap: 40px; } .bio { font-size: 22px; } }
+    @media (max-width: 700px) {
+      body { padding: 8px; }
+      .page { min-height: calc(100vh - 16px); border-radius: 9px; }
+      /* 可视高度增加 20%，同时不超过完整照片高度，避免底部留空。 */
+      .cover { height: min(384px, 96vw, calc((100vw - 32px) * 0.9543650794)); }
+      main { width: calc(100% - 48px); }
+      .site-header { width: calc(100% - 48px); padding: 28px 0; }
+      h1 { font-size: clamp(30px, 8vw, 42px); }
+      .menu { width: 100%; justify-content: space-between; gap: 10px; font-size: clamp(16px, 4.6vw, 24px); }
+      .intro { grid-template-columns: 1fr; margin-top: 16px; gap: 29px; }
+      .portrait { grid-row: 1; width: min(270px, 100%); height: auto; aspect-ratio: 1; }
+      .intro h2 { font-size: 26px; }
+      .bio { font-size: 21px; line-height: 1.7; }
+      .socials { justify-content: flex-start; gap: 25px; margin-top: 26px; }
+      .social { width: 48px; height: 48px; }
+      .research-title { font-size: 32px; }
+      .publication-group { font-size: 24px; }
+      .publication h4 { font-size: 22px; }
+      .publication .authors { font-size: 19px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .social { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="cover" id="photography" aria-label="Photography">
+      <div class="photo-viewport" tabindex="0" role="region" aria-label="海边照片：使用滚轮、上下方向键或按住拖动浏览完整照片">
+        <img src="photos/4a9fa072bd2eb6dc534d1bc3aee1daad.jpg" alt="Beachgoers and breaking waves along the shoreline beneath a tree-covered hill" fetchpriority="high" width="3024" height="2886" draggable="false">
+      </div>
+    </header>
+    <div class="page-body">
+      <div class="site-header">
+        <h1>About</h1>
+        <nav class="menu" aria-label="Main navigation">
+          <a href="#home" aria-current="page">Home</a>
+          <a href="#research">Research</a>
+          <a href="#teaching">Teaching</a>
+          <a href="#blogs">Blog</a>
+          <a href="cv_xi.pdf" target="_blank" rel="noopener" aria-label="CV (PDF, opens in a new tab)">CV</a>
+        </nav>
+      </div>
+      <main>
+        <section class="view" id="home" data-view aria-labelledby="intro-title">
+          <div class="intro">
+            <div>
+            <h2 id="intro-title">Xi He</h2>
+            <p class="bio">My name is Xi He, and I am currently a postdoctoral researcher at Peking University, working with <a href="https://zhenjiang888.github.io/">Professor Zhenjiang Hu</a>. I received my Ph.D. in Computer Science from the University of Birmingham, where I was advised by <a href="https://www.maxlittle.net/home/index.php">Professor Max A. Little</a>. My research interests lie at the intersection of applied mathematics and computer science.</p>
+            <p class="bio">I currently study computational problems in machine learning, with broader interests in combinatorics, optimization, and algorithm design. My previous work has focused primarily on developing efficient algorithms for finding optimal (ERM) solutions to classical interpretable machine learning models. For example, I developed the first algorithms for finding optimal solutions to <a href="https://arxiv.org/abs/2505.05740">two-layer neural networks</a> and <a href="https://arxiv.org/abs/2509.12057">hypersurface decision trees</a>.</p>
+            <div class="socials" aria-label="Social and contact links">
+              <a class="social" href="mailto:xihe@pku.edu.cn" aria-label="Email Xi He">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+              </a>
+              <a class="social" href="https://github.com/XiHegrt" aria-label="Xi He on GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.53v-2.07c-3.1.68-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.24.92.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.11-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14A10.6 10.6 0 0 1 12 6.18c.95 0 1.89.13 2.78.37 2.12-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3.01 0 4.29-2.61 5.23-5.1 5.51.4.35.75 1.02.75 2.06V22c0 .3.2.64.77.53A11.1 11.1 0 0 0 12 .9Z"/></svg>
+              </a>
+              <a class="social social-linkedin" href="https://www.linkedin.com/in/xihegrt/" aria-label="Xi He on LinkedIn"><span aria-hidden="true">in</span></a>
+              <a class="social" href="https://scholar.google.com/citations?user=RNRH16QAAAAJ&amp;hl=zh-CN" aria-label="Xi He on Google Scholar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5Z"/><path d="M6 10v7c3 3 9 3 12 0v-7M22 8v8"/></svg>
+              </a>
+            </div>
+            </div>
+            <figure class="portrait"><img src="photos/Xi_photo.png" alt="Portrait of Xi" width="1254" height="1254"></figure>
+          </div>
+        </section>
+        <section class="view" id="research" data-view aria-labelledby="research-title" hidden>
+          <h2 class="research-title" id="research-title" tabindex="-1">Research</h2>
+          <!-- 论文、作者、状态与链接取自 cv_xi_birmingham.tex。 -->
+          <h3 class="publication-group">Selected Publications</h3>
+          <ol class="publications">
+            <li class="publication">
+              <h4>Deep-ICE: The first globally optimal algorithm for empirical risk minimization of two-layer maxout and ReLU networks</h4>
+              <p class="authors"><strong>Xi He</strong>, Yi Miao, Max A. Little</p>
+              <p class="venue">ICLR 2026</p>
+              <div class="publication-links"><a href="https://iclr.cc/virtual/2026/poster/10007333">Paper</a><a href="https://github.com/XiHegrt/DeepICE-algorithm-artifacts">Code</a></div>
+            </li>
+            <li class="publication">
+              <h4>An efficient, provably optimal, practical algorithm for the 0–1 loss linear classification problem</h4>
+              <p class="authors"><strong>Xi He</strong>, Max A. Little</p>
+              <p class="venue">ICLR 2026</p>
+              <div class="publication-links"><a href="https://iclr.cc/virtual/2026/poster/10010493">Paper</a><a href="https://github.com/XiHegrt/E01Loss">Code</a></div>
+            </li>
+            <li class="publication">
+              <h4>Proper decision trees: An axiomatic framework for solving optimal decision tree problems with arbitrary splitting rules</h4>
+              <p class="authors"><strong>Xi He</strong>, Max A. Little</p>
+              <p class="venue">Preprint; under review</p>
+              <div class="publication-links"><a href="https://arxiv.org/abs/2503.01455">arXiv:2503.01455</a></div>
+            </li>
+            <li class="publication">
+              <h4>Optimal hypersurface decision trees</h4>
+              <p class="authors"><strong>Xi He</strong></p>
+              <p class="venue">Preprint; under review</p>
+              <div class="publication-links"><a href="https://arxiv.org/abs/2509.12057">arXiv:2509.12057</a></div>
+            </li>
+          </ol>
+          <h3 class="publication-group">Additional Publications and Preprints</h3>
+          <ol class="publications">
+            <li class="publication">
+              <h4>Functional design of efficient and parallelizable combinatorial generators using convolution</h4>
+              <p class="authors"><strong>Xi He</strong>, Zhenjiang Hu, Max A. Little</p>
+              <p class="venue">Preprint; under review</p>
+              <div class="publication-links"><a href="https://arxiv.org/abs/2507.03980">arXiv:2507.03980</a></div>
+            </li>
+            <li class="publication">
+              <h4>Polymorphic dynamic programming by algebraic shortcut fusion</h4>
+              <p class="authors">Max A. Little, <strong>Xi He</strong>, Ugur Kayas</p>
+              <p class="venue">Formal Aspects of Computing, 2024 · Vol. 36, no. 2, Article 11</p>
+              <div class="publication-links"><a href="https://doi.org/10.1145/3664828">doi:10.1145/3664828</a></div>
+            </li>
+            <li class="publication">
+              <h4>Foundational theory for optimal decision tree problems. I. Algorithmic and geometric foundations</h4>
+              <p class="authors"><strong>Xi He</strong></p>
+              <p class="venue">Preprint</p>
+              <div class="publication-links"><a href="https://arxiv.org/abs/2509.11226">arXiv:2509.11226</a></div>
+            </li>
+          </ol>
+        </section>
+        <section class="view" id="teaching" data-view aria-labelledby="teaching-title" hidden>
+          <h2 class="sr-only" id="teaching-title" tabindex="-1">Teaching</h2>
+        </section>
+        <section class="view" id="blogs" data-view aria-labelledby="blogs-title" hidden>
+          <h2 class="sr-only" id="blogs-title" tabindex="-1">Blog</h2>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>
+    const photoViewport = document.querySelector('.photo-viewport');
+    const coverPhoto = photoViewport.querySelector('img');
+    // 默认显示海浪附近。0 为照片顶部，1 为照片底部；滚动后保留用户选择的位置。
+    let photoPosition = 0.72;
+    const restorePhotoPosition = () => {
+      photoViewport.scrollTop = Math.max(0, photoViewport.scrollHeight - photoViewport.clientHeight) * photoPosition;
+    };
+    photoViewport.addEventListener('scroll', () => {
+      const range = photoViewport.scrollHeight - photoViewport.clientHeight;
+      if (range > 0) photoPosition = photoViewport.scrollTop / range;
+    }, { passive: true });
+    coverPhoto.addEventListener('load', restorePhotoPosition);
+    if (coverPhoto.complete) requestAnimationFrame(restorePhotoPosition);
+    if ('ResizeObserver' in window) {
+      const photoResizeObserver = new ResizeObserver(restorePhotoPosition);
+      photoResizeObserver.observe(photoViewport);
+      photoResizeObserver.observe(coverPhoto);
+    } else {
+      window.addEventListener('resize', restorePhotoPosition);
+    }
+    // 触屏沿用浏览器原生滑动；鼠标、触控笔支持按住拖动。
+    let photoDrag = null;
+    photoViewport.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'touch' || event.button !== 0) return;
+      photoDrag = { pointerId: event.pointerId, y: event.clientY, scrollTop: photoViewport.scrollTop };
+      photoViewport.setPointerCapture(event.pointerId);
+      photoViewport.classList.add('is-dragging');
+      photoViewport.focus({ preventScroll: true });
+      event.preventDefault();
+    });
+    photoViewport.addEventListener('pointermove', event => {
+      if (!photoDrag || event.pointerId !== photoDrag.pointerId) return;
+      photoViewport.scrollTop = photoDrag.scrollTop + photoDrag.y - event.clientY;
+    });
+    const endPhotoDrag = event => {
+      if (!photoDrag || event.pointerId !== photoDrag.pointerId) return;
+      photoDrag = null;
+      photoViewport.classList.remove('is-dragging');
+      if (photoViewport.hasPointerCapture(event.pointerId)) photoViewport.releasePointerCapture(event.pointerId);
+    };
+    photoViewport.addEventListener('pointerup', endPhotoDrag);
+    photoViewport.addEventListener('pointercancel', endPhotoDrag);
+    photoViewport.addEventListener('lostpointercapture', endPhotoDrag);
+
+    const views = [...document.querySelectorAll('[data-view]')];
+    const navigationLinks = [...document.querySelectorAll('.menu a[href^="#"]')];
+    const showView = (focusHeading = false) => {
+      const requested = window.location.hash.slice(1) || 'home';
+      const activeView = views.find(view => view.id === requested) || views[0];
+      views.forEach(view => { view.hidden = view !== activeView; });
+      navigationLinks.forEach(link => {
+        if (link.hash === '#' + activeView.id) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      if (focusHeading) {
+        const heading = activeView.querySelector('h2');
+        heading.setAttribute('tabindex', '-1');
+        heading.focus({ preventScroll: true });
+      }
+    };
+    navigationLinks.forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (window.location.hash !== link.hash) history.pushState(null, '', link.hash);
+        showView(true);
+      });
+    });
+    window.addEventListener('popstate', () => showView());
+    window.addEventListener('hashchange', () => showView());
+    showView();
+  </script>
+</body>
+</html>
