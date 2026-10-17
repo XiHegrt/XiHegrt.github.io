@@ -17,6 +17,33 @@
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 32px; }
+    html.page-loading { overflow: hidden; }
+    .page-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      background: #f4f4f1;
+      opacity: 1;
+      transition: opacity .45s ease;
+    }
+    .page-loader.is-leaving { opacity: 0; pointer-events: none; }
+    .page-loader-content { display: grid; justify-items: center; gap: 18px; }
+    .page-loader-spinner {
+      width: 42px;
+      height: 42px;
+      border: 2px solid #deded8;
+      border-top-color: var(--ink);
+      border-radius: 50%;
+      animation: loader-spin .8s linear infinite;
+    }
+    .page-loader-name { margin: 0; font-size: 28px; letter-spacing: .04em; }
+    @keyframes loader-spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .page-loader { transition: none; }
+      .page-loader-spinner { animation: none; }
+    }
     body {
       margin: 0;
       padding: 12px;
@@ -167,6 +194,52 @@
   </style>
 </head>
 <body>
+  <div class="page-loader" id="page-loader" role="status" hidden>
+    <div class="page-loader-content">
+      <div class="page-loader-spinner" aria-hidden="true"></div>
+      <p class="page-loader-name" aria-hidden="true">He Xi (何 希)</p>
+      <span class="sr-only">Loading page…</span>
+    </div>
+  </div>
+  <script>
+    // 独立启动加载层；禁用 JavaScript 时保持隐藏，正文仍可正常访问。
+    (() => {
+      const loader = document.getElementById('page-loader');
+      const root = document.documentElement;
+      const startedAt = performance.now();
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let finished = false;
+      loader.hidden = false;
+      root.classList.add('page-loading');
+
+      const finishLoading = () => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(maxWaitTimer);
+        // 快速加载时略作停留，避免画面一闪而过。
+        const delay = reduceMotion ? 0 : Math.max(0, 350 - (performance.now() - startedAt));
+        setTimeout(() => {
+          root.classList.remove('page-loading');
+          const page = document.querySelector('.page');
+          if (page) page.removeAttribute('inert');
+          loader.classList.add('is-leaving');
+          loader.setAttribute('aria-hidden', 'true');
+          setTimeout(() => loader.remove(), reduceMotion ? 0 : 450);
+        }, delay);
+      };
+
+      // 图片下载缓慢或失败时也能进入正文。
+      const maxWaitTimer = setTimeout(finishLoading, 5000);
+      document.addEventListener('DOMContentLoaded', () => {
+        const page = document.querySelector('.page');
+        if (page && root.classList.contains('page-loading')) page.setAttribute('inert', '');
+      }, { once: true });
+      window.addEventListener('load', () => {
+        // 等待封面照片的位置恢复后再揭开加载层。
+        requestAnimationFrame(() => requestAnimationFrame(finishLoading));
+      }, { once: true });
+    })();
+  </script>
   <div class="page">
     <header class="cover" id="photography" aria-label="Photography">
       <div class="photo-viewport" tabindex="0" role="region" aria-label="海边照片：使用滚轮、上下方向键或按住拖动浏览完整照片">
