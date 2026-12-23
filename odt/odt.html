@@ -34,6 +34,7 @@ h1,h2{font:normal clamp(40px,5.7vw,72px)/1.08 var(--serif);letter-spacing:-.04em
 h1{margin:14px 0}
 h1 em{color:var(--teal)}
 .opening p{color:var(--muted);font-size:clamp(16px,1.6vw,20px)}
+.opening .author{margin:16px 0 22px;font-size:16px}
 button,select{font:550 14px/1.3 var(--sans);color:inherit;cursor:pointer;padding:10px 14px;background:white;border-radius:7px;border:1px solid var(--rule);transition:background .15s}
 button:hover,select:hover{background:#edf3f1}
 button:focus-visible,a:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #47ac9a;outline-offset:3px}
@@ -535,6 +536,7 @@ nav>div{gap:clamp(12px,1.65vw,24px);white-space:nowrap}
 <div class="opening">
 <div class="kicker"><span class="en">An interactive introduction</span><span class="zh">交互式导读</span></div>
 <h1><span class="en">Finding the <em>Optimal</em> Decision Tree</span><span class="zh">寻找<em>最优</em>决策树</span></h1>
+<p class="author"><span class="en">By </span><span class="zh">作者 </span><a href="../index.html"><span class="en">Xi He</span><span class="zh">何希</span></a></p>
 <p><span class="en">Can a single straight line separate these six points? Drag the line or turn its handles to find out.</span><span class="zh">一条直线能把这六个点按颜色完全分开吗？拖动直线，或拖动圆形手柄旋转直线，试试看。</span></p>
 </div>
 <figure>
@@ -1006,8 +1008,6 @@ nav>div{gap:clamp(12px,1.65vw,24px);white-space:nowrap}
 <details><summary><span class="en">How does the browser search?</span><span class="zh">浏览器如何搜索最优树？</span></summary><p><span class="en">This standalone demonstration uses a small JavaScript solver for binary data with 2–12 distinct points. It enumerates realizable splits and uses dynamic programming on subsets to optimize the tree with exactly <span class="tex">K</span> internal nodes and nonempty leaves. Tests use floating-point arithmetic. Nearly coincident or ill-conditioned configurations can affect the result.</span><span class="zh">这个独立演示用 JavaScript 求解二分类问题，支持 2 至 12 个互不重合的点。程序枚举可实现的划分，再对样本子集做动态规划，寻找恰好有 <span class="tex">K</span> 个内部节点且所有叶节点都非空的最优树。计算采用浮点数，样本几乎重合或数值条件较差时，结果可能受影响。</span></p>
 <p><span class="en">Axis-aligned splits use gaps between sorted coordinates. For the other families, fix a sign pattern and consider the shortest coefficient vector, including the intercept, with signed margins at least one. It lies in the span of a linearly independent subset of its active constraints. Enumerating these subsets and their signs recovers separating tests. Reversing a test only swaps its children.</span><span class="zh">对于轴对齐分裂，程序按坐标排序，在相邻坐标值之间选取阈值。对于其他分裂，先固定一组正负号，再寻找满足所有带符号间隔均至少为 1 的最短系数向量（含截距）。这个向量位于一组线性无关的活跃约束向量所张成的空间中。枚举这些约束子集及其符号，就能找到相应的分裂规则。将规则的方向反转只会交换左右子树。</span></p>
 <p><span class="en">For <span class="tex">F_1</span> the solver repeatedly maximizes <span class="tex">2\mathrm{TP}-\lambda(P+\hat P)</span>, then sets <span class="tex">\lambda</span> to the resulting <span class="tex">F_1</span> until the ratio stops improving. <span class="tex">P</span> counts orange samples and <span class="tex">\hat P</span> counts orange predictions. We set <span class="tex">F_1</span> to zero when both counts vanish.</span><span class="zh">优化 <span class="tex">F_1</span> 时，求解器反复最大化 <span class="tex">2\mathrm{TP}-\lambda(P+\hat P)</span>，每轮将 <span class="tex">\lambda</span> 更新为新得到的 <span class="tex">F_1</span>，直到 <span class="tex">F_1</span> 不再提高。<span class="tex">\mathrm{TP}</span> 是正确预测为橙色的样本数，<span class="tex">P</span> 是实际橙色样本数，<span class="tex">\hat P</span> 是预测为橙色的样本数。当 <span class="tex">P</span> 和 <span class="tex">\hat P</span> 都为零时，这里将 <span class="tex">F_1</span> 定义为零。</span></p></details>
-<h2 style="margin-top:54px"><span class="en">From the browser to the GPU</span><span class="zh">从浏览器到 GPU</span></h2>
-<p><span class="en">The experiments here run locally in JavaScript. The last playground and the curve challenge use a small numerical solver. The paper and the accompanying PyTorch and Triton code describe the larger search, with the current GPU implementations minimizing training errors.</span><span class="zh">这里的实验都在浏览器中用 JavaScript 运行。最后的实验区和曲线挑战使用小型数值求解器。论文和配套的 PyTorch、Triton 代码介绍了如何处理更大规模的搜索，目前的 GPU 实现以最小化训练误分类数为目标。</span></p>
 <p><span class="en">Read <a href="https://github.com/XiHegrt/Optimal-hypersurface-decision-trees/blob/main/hodt.pdf">Optimal Hypersurface Decision Trees</a> or explore the <a href="https://github.com/XiHegrt/Optimal-hypersurface-decision-trees/tree/main">solver and example data</a>.</span><span class="zh">阅读论文《<a href="https://github.com/XiHegrt/Optimal-hypersurface-decision-trees/blob/main/hodt.pdf">Optimal Hypersurface Decision Trees</a>》，或查看<a href="https://github.com/XiHegrt/Optimal-hypersurface-decision-trees/tree/main">求解器代码与示例数据</a>。</span></p>
 </div></section>
 </main>
