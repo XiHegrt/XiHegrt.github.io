@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,landscape,margin=13mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xcolor}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\definecolor{classA}{HTML}{BC3C41}
+\definecolor{classB}{HTML}{236C9C}
+\definecolor{ink}{HTML}{233141}
+\definecolor{muted}{HTML}{63758A}
+
+\newcommand{\A}{\textcolor{classA}{A}}
+\newcommand{\B}{\textcolor{classB}{B}}
+\newcommand{\panel}[1]{\textbf{#1}\par\medskip}
+\newcommand{\samplepoints}{%
+  \foreach \x/\y/\i/\pos in {-1/0/1/left,1/0/2/right}
+    {\filldraw[fill=classA,draw=white,line width=.75pt]
+      (\x,\y) circle (3.1pt);
+     \node[\pos=3pt,text=classA,fill=white,inner sep=1pt]
+      at (\x,\y) {$p_\i$};}
+  \foreach \x/\y/\i/\pos in {0/1/3/above,0/-1/4/below}
+    {\filldraw[fill=classB,draw=white,line width=.75pt]
+      (\x-.079,\y-.079) rectangle (\x+.079,\y+.079);
+     \node[\pos=3pt,text=classB,fill=white,inner sep=1pt]
+      at (\x,\y) {$p_\i$};}
+}
+\newcommand{\plotframe}{%
+  \draw[muted!30] (-1.65,-1.65) rectangle (1.65,1.65);
+  \draw[muted!25,densely dotted] (-1.65,0)--(1.65,0)
+    (0,-1.65)--(0,1.65);
+}
+
+\begin{document}
+\color{ink}
+\begin{center}
+  {\LARGE\bfseries Why the reachable-leaf score \(S\) matters}\\[4pt]
+  {\large Four points in \(\mathbb R^2\), two classes, two distinct
+  data-defined split lines}\\[4pt]
+  \(
+  \boxed{\displaystyle
+   \min_{\hat T} E_{01}(\hat T)=1}
+  \qquad\qquad
+  \boxed{\displaystyle
+   \min_{\hat T} S(\hat T)=\min_T E_{01}(T)=0}
+  \)
+\end{center}
+\vspace{2mm}
+
+\begin{minipage}[t]{.24\textwidth}
+\centering
+\panel{(a) All six candidate lines}
+\begin{tikzpicture}[scale=1.45,font=\small]
+  \begin{scope}
+    \clip (-1.65,-1.65) rectangle (1.65,1.65);
+    % Four convex-hull edges and two diagonals.
+    \draw[muted!65,thick] (-2.65,-1.65)--(.65,1.65)
+       (-.65,-1.65)--(2.65,1.65)
+       (-2.65,1.65)--(.65,-1.65)
+       (-.65,1.65)--(2.65,-1.65);
+    \draw[ink,very thick] (-1.65,0)--(1.65,0)
+       (0,-1.65)--(0,1.65);
+  \end{scope}
+  \plotframe
+  \samplepoints
+\end{tikzpicture}
+
+\smallskip
+\small
+\(p_1=(-1,0),\ p_2=(1,0)\)\\
+\(p_3=(0,1),\ p_4=(0,-1)\)\\[3pt]
+\textcolor{classA}{$\bullet$ Class \(A\)}
+\quad\textcolor{classB}{$\blacksquare$ Class \(B\)}\\[3pt]
+\(\lvert\mathcal H_2\rvert=\binom42=6\).
+No three points are collinear.
+\end{minipage}\hfill
+\begin{minipage}[t]{.24\textwidth}
+\centering
+\panel{(b) Fixed boundary routing}
+\begin{tikzpicture}[scale=1.45,font=\small]
+  \begin{scope}
+    \clip (-1.65,-1.65) rectangle (1.65,1.65);
+    \fill[classB!11] (-1.65,-1.65) rectangle (1.65,0);
+    \fill[classA!11] (-1.65,0) rectangle (1.65,1.65);
+    \fill[classB!11] (-1.65,-.65)--(.65,1.65)--(-1.65,1.65)--cycle;
+    \draw[muted,dashed,thick] (-1.65,0)--(-1,0);
+    \draw[muted,very thick] (-1,0)--(1.65,0);
+    \draw[ink,very thick] (-1.65,-.65)--(.65,1.65);
+  \end{scope}
+  \plotframe
+  \node[ink,fill=white,inner sep=1pt] at (-.8,1.15) {$h_1$};
+  \node[muted,fill=white,inner sep=1pt] at (.62,.16) {$h_2$};
+  \samplepoints
+  \draw[classA,very thick] (-1,0) circle (5.5pt);
+  \node[text=classA,font=\scriptsize,align=center] (wrong) at (-.92,-.92)
+     {wrong\\class};
+  \draw[classA,-{Latex[length=1.8mm]},thick] (wrong.north)--(-1,-.14);
+\end{tikzpicture}
+
+\smallskip
+\small
+\(h_1\colon f_1=y-x-1=0\)\\
+\(h_2\colon f_2=y=0\)\\[3pt]
+The fixed rule sends \(f\ge 0\) to \(+\).\\
+Both ties at \(h_1\) reach \(\ell_1\),\\
+which predicts \(\B\) and misclassifies \(p_1\).\\[3pt]
+\(\boxed{E_{01}(\hat T)=1}\)
+\end{minipage}\hfill
+\begin{minipage}[t]{.24\textwidth}
+\centering
+\panel{(c) Reachable leaves}
+\begin{tikzpicture}[>=Latex,font=\small,
+  split/.style={draw=ink,thick,rounded corners=2pt,fill=white,
+                minimum width=16mm,minimum height=7mm},
+  leaf/.style={draw,thick,rounded corners=2pt,minimum width=15mm,
+                minimum height=7mm},
+  edge/.style={->,thick,draw=muted}]
+  \node[split] (root) at (0,0) {$h_1$};
+  \node[leaf,draw=classB,fill=classB!11] (l1) at (-1.42,-1.25)
+     {$\ell_1\colon\B$};
+  \node[split] (child) at (.8,-1.25) {$h_2$};
+  \node[leaf,draw=classA,fill=classA!11] (l2) at (-.1,-2.55)
+     {$\ell_2\colon\A$};
+  \node[leaf,draw=classB,fill=classB!11] (l3) at (1.70,-2.55)
+     {$\ell_3\colon\B$};
+  \draw[edge] (root)--node[midway,fill=white,inner sep=1.5pt] {$+$} (l1);
+  \draw[edge] (root)--node[midway,fill=white,inner sep=1.5pt] {$-$} (child);
+  \draw[edge] (child)--node[midway,fill=white,inner sep=1.5pt] {$+$} (l2);
+  \draw[edge] (child)--node[midway,fill=white,inner sep=1.5pt] {$-$} (l3);
+\end{tikzpicture}
+
+\vspace{1mm}
+\small
+Zero signs permit either branch.\\[3pt]
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{c@{\qquad}c@{\quad}c}
+  Sample & Reachable leaves & Choose \\ \hline
+  \(p_1\) & \(\{\ell_1,\ell_2,\ell_3\}\) & \(\textcolor{classA}{\ell_2}\)\\
+  \(p_2\) & \(\{\ell_2,\ell_3\}\) & \(\textcolor{classA}{\ell_2}\)\\
+  \(p_3\) & \(\{\ell_1,\ell_2\}\) & \(\textcolor{classB}{\ell_1}\)\\
+  \(p_4\) & \(\{\ell_3\}\) & \(\textcolor{classB}{\ell_3}\)
+\end{tabular}\\[5pt]
+Every point reaches its own class.\\[2pt]
+\(\boxed{S(\hat T)=0}\)
+\end{minipage}\hfill
+\begin{minipage}[t]{.24\textwidth}
+\centering
+\panel{(d) Realize the chosen routes}
+\begin{tikzpicture}[scale=1.45,font=\small]
+  % The displayed perturbation uses epsilon = 0.15.
+  \begin{scope}
+    \clip (-1.65,-1.65) rectangle (1.65,1.65);
+    \fill[classB!11] (-1.65,-1.65) rectangle (1.65,-.15);
+    \fill[classA!11] (-1.65,-.15) rectangle (1.65,1.65);
+    \fill[classB!11] (-1.65,{(.85*(-1.65)+1)/1.15})
+      -- ({(1.15*1.65-1)/.85},1.65)--(-1.65,1.65)--cycle;
+    \draw[muted!65,densely dashed] (-1.65,0)--(1.65,0)
+      (-1.65,-.65)--(.65,1.65);
+    \draw[muted,very thick] ({(1.15*(-.15)-1)/.85},-.15)--(1.65,-.15);
+    \draw[ink,very thick] (-1.65,{(.85*(-1.65)+1)/1.15})
+      -- ({(1.15*1.65-1)/.85},1.65);
+  \end{scope}
+  \plotframe
+  \node[ink,fill=white,inner sep=1pt] at (-.8,1.15) {$h'_1$};
+  \node[muted,fill=white,inner sep=1pt] at (.65,-.34) {$h'_2$};
+  \samplepoints
+\end{tikzpicture}
+
+\smallskip
+\small
+For \(0<\varepsilon<1\), use\\[-2pt]
+\[
+\begin{aligned}
+ f'_1&=y-x-1+\varepsilon(x+y),\\
+ f'_2&=y+\varepsilon.
+\end{aligned}
+\]
+\vspace{-3mm}
+
+The same leaf labels now classify
+all four points correctly.\\[3pt]
+\(\boxed{E_{01}(T')=0}\)
+\end{minipage}
+
+\vspace{4mm}
+\noindent\rule{\textwidth}{.6pt}
+\vspace{1mm}
+
+\begin{minipage}[t]{.57\textwidth}
+\textbf{Why exhaustive fixed-routing search cannot achieve zero error.}
+
+\smallskip
+With two internal nodes, one child of the root is a leaf.
+In a zero-error tree that leaf must be pure.
+Both classes have intersecting convex hulls, so an empty root
+branch would leave an insufficient single split.
+A line through adjacent vertices places opposite classes together on each
+nonempty side.
+Thus the root must be a diagonal isolating one vertex.
+For the remaining three vertices, the other diagonal separates
+the two same-class points, and each edge line places two opposite-class
+points together. The original diagonal is the only separating rule.
+Since the two split lines must be distinct, zero error is impossible.
+Panel (b) attains one error, proving the lower bound is tight.
+\end{minipage}\hfill
+\begin{minipage}[t]{.40\textwidth}
+\textbf{Scoring the attainable routes.}
+
+\smallskip
+\[
+ S(\hat T)=
+ \min_{c:\mathcal L(\hat T)\to\{A,B\}}
+ \sum_{i=1}^4
+ \mathbf 1\!\left[\forall\ell\in R_i(\hat T),\ c(\ell)\ne y_i\right].
+\]
+Panel (c) gives a labeling with score zero, and panel (d)
+realizes it by arbitrarily small perturbations.
+
+\smallskip
+\footnotesize
+The gap uses the paper's distinct defining-set constraint.
+If repeated lines are permitted, this XOR data set also admits
+a zero-error fixed-routing tree using the same diagonal twice
+with opposite orientations.
+\end{minipage}
+\end{document}

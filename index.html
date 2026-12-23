@@ -152,6 +152,25 @@
     }
     .social:hover { background: #f0f0eb; transform: translateY(-3px); }
     .social svg { width: 26px; height: 26px; }
+    .blog-preview {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      align-items: center;
+      gap: clamp(32px, 5vw, 80px);
+      margin-top: 48px;
+      padding-top: 40px;
+      border-top: 1px solid var(--rule);
+      text-decoration: none;
+    }
+    .blog-preview h3 { font-size: clamp(27px, 2.5vw, 36px); line-height: 1.25; }
+    .blog-preview p { margin: 14px 0 20px; color: #50514a; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.55; }
+    .blog-preview img { display: block; width: 100%; height: auto; }
+    .blog-preview span { color: #006e63; font: 17px/1.5 Arial, sans-serif; text-decoration: underline; }
+    .blog-preview:is(:hover, :focus-visible) h3 { color: #006e63; }
+    @media (max-width: 820px) {
+      .blog-preview { grid-template-columns: 1fr; gap: 24px; margin-top: 36px; padding-top: 30px; }
+      .blog-preview img { grid-row: 1; max-width: 460px; justify-self: center; }
+    }
     .social-linkedin { font-family: Arial, sans-serif; font-size: 29px; font-weight: 700; letter-spacing: -1.5px; }
     .research-title { font-size: 38px; line-height: 1.25; margin: 20px 0 32px; }
     .publication-group { font-size: 27px; line-height: 1.4; margin: 38px 0 6px; }
@@ -279,6 +298,14 @@
             </div>
             <figure class="portrait"><img src="photos/Xi_photo.png" alt="Portrait of Xi" width="1254" height="1254"></figure>
           </div>
+          <a class="blog-preview" href="demo/index.html" aria-labelledby="tree-post-title tree-post-link">
+            <div>
+              <h3 id="tree-post-title">Finding the Optimal Decision Tree</h3>
+              <p><strong>Abstract.</strong> A single circle separates the blue points from the orange ones. Can a straight line do the same? In this interactive article, I show how to turn a curved boundary into a plane in a higher dimension and how to search for an optimal tree with a fixed number of splits.</p>
+              <span id="tree-post-link">Read the interactive article →</span>
+            </div>
+            <img src="demo/ring-tree.svg" width="480" height="248" alt="A circular split sends six blue points inside the circle to one leaf and six orange points outside it to the other.">
+          </a>
         </section>
         <section class="view" id="research" data-view aria-labelledby="research-title" hidden>
           <h2 class="research-title" id="research-title" tabindex="-1">Research</h2>
@@ -336,7 +363,12 @@
           <h2 class="sr-only" id="teaching-title" tabindex="-1">Teaching</h2>
         </section>
         <section class="view" id="blogs" data-view aria-labelledby="blogs-title" hidden>
-          <h2 class="sr-only" id="blogs-title" tabindex="-1">Blog</h2>
+          <h2 class="research-title" id="blogs-title" tabindex="-1">Blog</h2>
+          <article class="publication">
+            <h3 class="publication-group" style="margin-top:0"><a href="demo/index.html">Finding the Optimal Decision Tree</a></h3>
+            <p class="authors">Can a tree that makes more mistakes be better? Move data points, try different splits, and see why accuracy and F₁ can favor different trees.</p>
+            <p class="venue">Interactive article · English / 中文</p>
+          </article>
         </section>
       </main>
     </div>

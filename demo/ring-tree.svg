@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 248">
+  <rect width="480" height="248" rx="10" fill="#f8f9f6"/>
+  <g transform="translate(121 124)">
+    <rect x="-102" y="-102" width="204" height="204" rx="5" fill="#fcecdf"/>
+    <circle r="65" fill="#e3eefc"/>
+    <path d="M-102 0H102M0-102V102" stroke="#52666d" stroke-opacity=".24" stroke-dasharray="4 4"/>
+    <circle r="65" fill="none" stroke="#19363b" stroke-width="2.5"/>
+    <g fill="#df7027" stroke="white" stroke-width="2">
+      <circle cx="-90" cy="-15" r="8"/><circle cx="-68" cy="58" r="8"/>
+      <circle cx="-47" cy="-68" r="8"/><circle cx="42" cy="-79" r="8"/>
+      <circle cx="85" cy="-1" r="8"/><circle cx="43" cy="73" r="8"/>
+    </g>
+    <g fill="#306ac4" stroke="white" stroke-width="2">
+      <circle cx="-45" cy="-13" r="8"/><circle cx="-31" cy="32" r="8"/>
+      <circle cx="14" cy="49" r="8"/><circle cx="47" cy="8" r="8"/>
+      <circle cx="30" cy="-41" r="8"/><circle cx="-13" cy="-48" r="8"/>
+    </g>
+  </g>
+  <g stroke="#19363b" stroke-width="2.5" fill="none">
+    <path d="M350 91 286 174M350 91 414 174"/>
+    <rect x="264" y="47" width="172" height="48" rx="24" fill="white"/>
+  </g>
+  <g font-family="Georgia, serif" text-anchor="middle" fill="#19363b">
+    <text x="350" y="78" font-size="22">Inside circle?</text>
+    <text x="288" y="130" font-size="19">Yes</text>
+    <text x="410" y="130" font-size="19">No</text>
+  </g>
+  <circle cx="286" cy="174" r="19" fill="#306ac4"/>
+  <circle cx="414" cy="174" r="19" fill="#df7027"/>
+</svg>
